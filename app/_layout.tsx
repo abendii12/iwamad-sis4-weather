@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { RecentSearchesProvider } from '../src/storage/RecentSearchesContext';
 import { useTheme } from '../src/theme';
 
 const queryClient = new QueryClient();
@@ -14,19 +15,21 @@ export default function RootLayout() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <Stack
-        screenOptions={{
-          headerStyle: { backgroundColor: theme.colors.card },
-          headerTintColor: theme.colors.text,
-          headerTitleStyle: { fontFamily: theme.font.family },
-          contentStyle: { backgroundColor: theme.colors.background },
-        }}
-      >
-        <Stack.Screen name="index" options={{ title: 'Weather' }} />
-        <Stack.Screen name="weather/[city]" options={{ title: 'Weather' }} />
-        <Stack.Screen name="+not-found" options={{ title: 'Not found' }} />
-      </Stack>
-      <StatusBar style="auto" />
+      <RecentSearchesProvider>
+        <Stack
+          screenOptions={{
+            headerStyle: { backgroundColor: theme.colors.card },
+            headerTintColor: theme.colors.text,
+            headerTitleStyle: { fontFamily: theme.font.family },
+            contentStyle: { backgroundColor: theme.colors.background },
+          }}
+        >
+          <Stack.Screen name="index" options={{ title: 'Weather' }} />
+          <Stack.Screen name="weather/[city]" options={{ title: 'Weather' }} />
+          <Stack.Screen name="+not-found" options={{ title: 'Not found' }} />
+        </Stack>
+        <StatusBar style="auto" />
+      </RecentSearchesProvider>
     </QueryClientProvider>
   );
 }

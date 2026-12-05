@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { RecentList } from '../src/components/RecentList';
 import { Theme, useTheme } from '../src/theme';
 
 export default function HomeScreen() {
@@ -45,6 +46,7 @@ export default function HomeScreen() {
 
       {message !== '' && <Text style={styles.message}>{message}</Text>}
 
+      <RecentList />
     </ScrollView>
   );
 }
